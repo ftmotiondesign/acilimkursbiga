@@ -1,0 +1,202 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Açılım Kurs Biga | Tasarım Demosu</title><style>
+:root{--navy:#292557;--dark:#1c1848;--orange:#f28a00;--bg:#f6f7fb;--text:#5f6472;--white:#fff;--green:#25b96b;--red:#d94a4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--navy);background:#fff}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}.container{width:min(1180px,92%);margin:auto}section{padding:82px 0}section[id]{scroll-margin-top:88px}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 18px #1c184812}.login-strip{background:var(--navy);color:#fff}.login-strip-inner{min-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:8px}.login-link{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:16px;font-size:12px;font-weight:800;color:#fff;opacity:.95}.login-link:hover{background:#ffffff14;color:#fff}.login-link.admin{background:var(--orange);color:#fff}.head{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo img{width:68px;height:68px;object-fit:contain}.nav{display:flex;align-items:center;gap:22px;font-weight:800;font-size:14px}.nav a:hover{color:var(--orange)}.nav .cta{background:var(--orange);color:#fff;padding:12px 18px;border-radius:24px}.nav .cta:hover{color:#fff;background:#d97700}.mobile-menu-toggle{display:none;border:0;background:var(--navy);color:#fff;width:44px;height:44px;border-radius:12px;font-size:24px;cursor:pointer;align-items:center;justify-content:center}
+.hero-slider{position:relative;min-height:72vh;overflow:hidden;background:var(--dark);touch-action:pan-y}.hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease;background-position:center;background-size:cover;display:flex;align-items:center;color:#fff}.hero-slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171344f2,#171344c9 50%,#17134455)}.hero-slide.active{opacity:1;visibility:visible;z-index:2}.hero-slide .container{position:relative;z-index:3}.hero-slide-content{max-width:730px}.hero-slide .tag{display:inline-block;background:var(--orange);padding:8px 14px;border-radius:22px;font-weight:900}.hero-slide h1{font-size:clamp(42px,6vw,76px);line-height:1.02;margin:18px 0}.hero-slide h1 span{color:var(--orange)}.hero-slide p{font-size:18px;line-height:1.7;max-width:660px}.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:28px;font-weight:900;cursor:pointer;backdrop-filter:blur(5px)}.hero-arrow:hover{background:var(--orange)}.hero-prev{left:22px}.hero-next{right:22px}.hero-dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;display:flex;gap:8px}.hero-dot{width:11px;height:11px;border:0;border-radius:50%;background:#ffffff77;cursor:pointer;padding:0}.hero-dot.active{background:var(--orange);transform:scale(1.2)}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:28px;padding:14px 21px;font-weight:900;cursor:pointer;display:inline-block}.btn.orange{background:var(--orange);color:#fff}.btn.white{background:#fff;color:var(--navy)}.btn.navy{background:var(--navy);color:#fff}.btn.green{background:var(--green);color:#fff}
+.top-actions{background:var(--bg);padding:22px 0}.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.action-card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 7px 26px #1c18480e}.action-card b{display:block;font-size:18px;margin:7px 0}.action-card span{font-size:13px;color:var(--text)}.action-card .ico{font-size:24px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 38px}.section-head small{color:var(--orange);font-weight:900;letter-spacing:1.5px}.section-head h2{font-size:clamp(30px,4vw,42px);margin:9px 0 12px}.section-head p{color:var(--text);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid #ececf2;border-radius:20px;padding:26px;box-shadow:0 8px 28px #1c18480c}.card .icon{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}.card h3{margin:16px 0 8px}.card p{color:var(--text);line-height:1.6;font-size:14px}
+.bg{background:var(--bg)}.dark{background:var(--navy);color:#fff}.dark .section-head p{color:#d9d7e5}.dark .section-head small{color:#ffae43}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.form-card{background:#fff;color:var(--navy);border-radius:22px;padding:26px}.form-card h3{margin-top:0}.form-card p{color:var(--text);font-size:14px;line-height:1.55}.form-grid{display:grid;gap:10px}.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid #dddfea;border-radius:11px;padding:12px;background:#fff}.form-grid textarea{min-height:88px;resize:vertical}
+.form-logo-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.form-logo-btn img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex-shrink:0}
+.form-logo-btn span{display:inline-block}
+.form-message{display:none;margin-top:10px;padding:11px;border-radius:10px;background:#e9f8f0;color:#187f4a;font-size:13px;font-weight:700}.form-message.show{display:block}
+.status-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{background:#eef0f7;border-radius:18px;padding:7px 10px;font-size:12px;font-weight:800}
+.finder{background:linear-gradient(135deg,var(--navy),var(--dark));color:#fff;border-radius:25px;padding:30px}.finder-options{display:flex;gap:10px;flex-wrap:wrap}.finder-options button{border:1px solid #ffffff42;background:#ffffff12;color:#fff;border-radius:24px;padding:11px 16px;font-weight:800;cursor:pointer}.finder-options button.active,.finder-options button:hover{background:var(--orange);border-color:var(--orange)}.finder-result{display:none;background:#fff;color:var(--navy);margin-top:18px;padding:18px;border-radius:16px}.finder-result.show{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 28px #1c18480c}.panel h3{margin-top:0}.panel p{color:var(--text);line-height:1.6}
+.result-box{margin-top:12px;padding:14px;border-radius:12px;background:#f3f4f8;display:none}.result-box.show{display:block}.result-box strong{display:block;margin-bottom:5px}
+.teacher-grid,.success-grid,.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.teacher,.success,.review{background:#fff;border:1px solid #ececf2;border-radius:20px;padding:24px}.teacher{text-align:center;overflow:hidden}.teacher .avatar{width:120px;height:120px;border-radius:50%;background:#eef0f7;display:grid;place-items:center;font-weight:900;font-size:20px;margin:0 auto 14px;object-fit:cover}.teacher h3{margin:8px 0 5px;font-size:19px}.teacher .teacher-field{margin:0;color:var(--orange);font-weight:900;font-size:14px}.teacher p,.success p,.review p{color:var(--text);line-height:1.6;font-size:14px}.review-stars{color:#f5a623;font-size:18px;letter-spacing:1px;margin:7px 0}.review-source{display:inline-block;margin-top:10px;background:#f3f4f8;border-radius:14px;padding:5px 9px;font-size:11px;font-weight:900;color:#555b70}.review a.review-source:hover{color:var(--orange)}.review-time{display:block;margin-top:7px;color:#8a8e9c;font-size:12px}.success strong{font-size:24px;color:var(--orange)}
+.announcement-list{display:grid;gap:10px}.announcement-wa{width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border-radius:50%;text-decoration:none;box-shadow:0 6px 18px #25d36633;transition:.2s;flex:none}.announcement-wa:hover{transform:translateY(-1px);filter:brightness(.96)}.announcement-wa svg{width:27px;height:27px;flex:none}.announcement{background:#fff8ee;border-left:4px solid var(--orange);border-radius:12px;padding:15px}.announcement b{display:block;margin-bottom:4px}.announcement span{color:var(--text);font-size:13px}
+.contact{background:var(--bg)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contact-card,.map{background:#fff;border-radius:22px;padding:28px}.contact-line{padding:11px 0;border-bottom:1px solid #eee;color:var(--text)}.map iframe{width:100%;height:320px;border:0;border-radius:16px;display:block;margin:14px 0}
+footer{background:var(--dark);color:#fff;padding:52px 0 22px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:42px;align-items:start}.footer-brand{display:flex;align-items:flex-start}.footer-brand img{width:112px;height:112px;object-fit:contain;background:#fff;border-radius:50%;padding:13px;box-shadow:0 0 22px #ffffff33}.footer-col{display:grid;gap:14px}.footer-col h4,.footer-contact h4{margin:0 0 8px;font-size:14px;color:#fff}.footer-col a{color:#fff;font-size:14px;font-weight:700;opacity:.92}.footer-col a:hover{color:var(--orange);opacity:1}.footer-contact .phone{font-size:34px;font-weight:900;letter-spacing:.5px;line-height:1.1;color:#fff}.footer-contact .mobile-phone{display:block;margin-top:10px;color:#fff;font-size:16px;font-weight:800}.footer-bottom{margin-top:34px;padding-top:18px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#c8c7d8;font-size:12px}.footer-bottom a{color:#fff;font-weight:800}.footer-admin{opacity:.85}
+.mobile{display:none}.to-top{position:fixed;right:22px;bottom:92px;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px #0003;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:95}.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}.to-top:hover{background:var(--orange)}
+.new-app-float{position:fixed;right:22px;bottom:22px;z-index:94;display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border:1px solid #ececf2;border-radius:18px;padding:12px 15px;box-shadow:0 12px 35px #0003;text-decoration:none;animation:floatNotice 2.2s ease-in-out infinite;max-width:310px}.new-app-float .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:20px;flex:none}.new-app-float b{display:block;font-size:13px}.new-app-float span{display:block;margin-top:3px;color:var(--orange);font-size:12px;font-weight:900}.new-app-float:hover{animation-play-state:paused;transform:translateY(-2px)}@keyframes floatNotice{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}@media(prefers-reduced-motion:reduce){.new-app-float{animation:none}}
+@media(max-width:900px){.login-strip-inner{justify-content:center;gap:4px}.login-link{font-size:11px;padding:7px 8px}.head{height:74px;flex-wrap:wrap;padding:4px 0;position:relative}.logo{width:auto;display:flex;justify-content:flex-start}.logo img{width:58px;height:58px}.mobile-menu-toggle{display:inline-flex;margin-left:auto}.nav{display:none;position:absolute;top:74px;left:0;right:0;width:100%;background:#fff;flex-direction:column;align-items:stretch;gap:6px;padding:12px;border-radius:0 0 18px 18px;box-shadow:0 12px 25px #1c184820;z-index:60}.nav.open{display:flex}.nav a{display:flex!important;width:100%;align-items:center;justify-content:flex-start;background:#f6f7fb;border-radius:12px;padding:12px 14px;font-size:13px}.nav a:hover{background:#ececf3}.nav .cta{background:var(--orange);color:#fff}.cards{grid-template-columns:1fr 1fr}.forms{grid-template-columns:1fr}.teacher-grid,.success-grid,.review-grid{grid-template-columns:1fr 1fr}.two,.contact-grid{grid-template-columns:1fr}.action-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-contact .phone{font-size:28px}.mobile{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;z-index:80;box-shadow:0 -5px 20px #0002}.mobile a{text-align:center;padding:12px 4px;font-weight:800;font-size:13px}.mobile a:nth-child(2){background:var(--green);color:#fff}.mobile a:nth-child(3){background:var(--orange);color:#fff}footer{padding-bottom:92px}}
+@media(max-width:600px){.new-app-float{left:auto;right:12px;bottom:76px;max-width:310px;padding:10px 12px}.new-app-float .ico{width:38px;height:38px;font-size:18px}section{padding:58px 0}.hero-slider{min-height:68vh}.hero-slide h1{font-size:40px}.hero-slide p{font-size:16px}.hero-arrow{width:40px;height:40px;font-size:22px}.hero-prev{left:10px}.hero-next{right:10px}.cards,.teacher-grid,.success-grid,.review-grid{grid-template-columns:1fr}.buttons .btn{width:100%;text-align:center}.form-card{padding:21px}.footer-grid{grid-template-columns:1fr;gap:28px}.footer-brand img{width:96px;height:96px;padding:11px}.footer-contact .phone{font-size:30px}.footer-bottom{align-items:flex-start;flex-direction:column}}
+
+/* TSA LGS-TYT-YKS Hızlı Kayıt */
+.exam-quick{background:linear-gradient(135deg,#292557,#1c1848);padding:22px 0;color:#fff}
+.exam-quick-grid{display:grid;grid-template-columns:1.05fr 1.95fr;gap:22px;align-items:center}
+.exam-quick-copy small{display:inline-block;color:#ffb24a;font-weight:900;letter-spacing:1.2px;margin-bottom:7px}
+.exam-quick-copy h2{font-size:clamp(26px,3vw,38px);margin:0 0 8px;line-height:1.1}
+.exam-quick-copy p{margin:0;color:#dddbea;line-height:1.5;font-size:14px}
+.exam-fast-form{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;background:#fff;padding:14px;border-radius:18px;box-shadow:0 12px 30px #0002}
+.exam-fast-form input,.exam-fast-form select{width:100%;border:1px solid #dddfea;border-radius:11px;padding:12px;background:#fff;color:#292557}
+.exam-choice-row{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.exam-choice{display:flex;align-items:center;gap:8px;border:1px solid #e1e3ed;background:#f6f7fb;color:#292557;border-radius:12px;padding:10px 14px;font-weight:900;cursor:pointer;user-select:none}
+.exam-choice input{width:18px;height:18px;accent-color:#f28a00}.exam-choice span{display:flex;flex-direction:column;line-height:1.15}.exam-choice small{display:block;margin-top:4px;color:#8a8e9c;font-size:10px;font-weight:800;white-space:nowrap}
+.exam-fast-submit{grid-column:1/-1;border:0;background:#f28a00;color:#fff;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer}
+.exam-fast-submit:hover{background:#d97700}
+.exam-fast-message{grid-column:1/-1;display:none;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:800;background:#e9f8f0;color:#187f4a}
+.exam-fast-message.show{display:block}
+@media(max-width:900px){.exam-quick-grid{grid-template-columns:1fr}.exam-fast-form{grid-template-columns:1fr 1fr}.exam-fast-form .exam-choice-row,.exam-fast-form .exam-fast-submit,.exam-fast-form .exam-fast-message{grid-column:1/-1}}
+@media(max-width:600px){.exam-quick{padding:18px 0}.exam-fast-form{grid-template-columns:1fr}.exam-fast-form>*{grid-column:1!important}.exam-choice-row{display:grid;grid-template-columns:repeat(3,1fr)}.exam-choice{justify-content:center;padding:10px 6px}}
+
+
+/* Responsive scholarship artwork: full width, native aspect ratio, no cropping. */
+.hero-slide.hero-scholarship{background:#211747;justify-content:center}
+.hero-slide.hero-scholarship::before{display:none}
+.hero-slider:has(.hero-scholarship.active){min-height:0;height:auto;aspect-ratio:auto;padding:0 0 26px;background:#211747}
+.hero-slider:has(.hero-scholarship.active) .hero-scholarship{position:relative;inset:auto;display:block;width:100%}
+.hero-scholarship-link{appearance:none;-webkit-appearance:none;display:block;border:0;border-radius:0;margin:0;padding:0;background:transparent;cursor:pointer;width:100%;height:auto;line-height:0}
+.hero-scholarship-link img{display:block;width:100%;max-width:none;height:auto;object-fit:contain}
+.hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:8px}
+.hero-slider:has(.hero-scholarship.active) .hero-arrow{background:#17134499}
+@media(max-width:600px){
+ .hero-slider:has(.hero-scholarship.active){padding-bottom:24px}
+ .hero-slider:has(.hero-scholarship.active) .hero-arrow{width:28px;height:28px;font-size:18px}
+ .hero-slider:has(.hero-scholarship.active) .hero-prev{left:4px}
+ .hero-slider:has(.hero-scholarship.active) .hero-next{right:4px}
+ .hero-slider:has(.hero-scholarship.active) .hero-dots{bottom:7px}
+}
+
+#tsaScholarshipInline label{display:grid;gap:4px;font-size:13px;font-weight:bold}#tsaScholarshipInline .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tsaScholarshipInline select,#tsaScholarshipInline input{width:100%;min-width:0}#tsaScholarshipInline .sp-info{font-size:12px;line-height:1.5;margin:0}.demo-brand{font-weight:900;letter-spacing:1px}.hero-slide:nth-child(2){background:linear-gradient(120deg,#292557,#514b82)}.hero-slide:nth-child(3){background:#34305c}form[inert]{opacity:.7}</style></head><body><div id="demo-notice" style="background:#fff3cd;padding:10px;text-align:center;font-size:14px">Tasarım demosu · Programlar örnektir · Başvuru ve giriş sistemleri kapalıdır.</div>
+<header>
+  <div class="login-strip">
+    <div class="container login-strip-inner">
+      <a class="login-link" href="#demo-notice">🎓 Öğrenci Girişi</a>
+      <a class="login-link" href="#demo-notice">👨‍👩‍👧 Veli Girişi</a>
+      <a class="login-link admin" href="#demo-notice">🔐 Yönetim</a>
+    </div>
+  </div>
+  <div class="container head"><a class="logo" href="#" id="siteLogo"><span class="demo-brand">AÇILIM</span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button><nav class="nav" id="mainNav"><a href="#demo-notice">Online İşlemler</a><a href="#demo-notice">Galeri</a><a href="#programlar">Programlar</a><a href="#basvurular">Başvurular</a><a href="#sonuc">Sonuç Sorgula</a><a href="#basarilar">Başarılar</a><a href="#iletisim">İletişim</a><a class="cta" href="#basvurular">Ön Kayıt</a></nav></div>
+</header>
+
+<section class="hero-slider" id="heroSlider">
+  
+  <article class="hero-slide active">
+    <div class="container"><div class="hero-slide-content">
+      <div class="tag">BİGA • ÇANAKKALE</div>
+      <h1>Geleceğin İçin <span>Açılım</span></h1>
+      <p>5, 6, 7, 8, 9, 10, 11 ve 12. sınıflar; LGS, TYT, AYT, YDT, İngilizce ve Deneme Kulübü.</p>
+      <div class="buttons"><a href="#basvurular" class="btn orange">Ön Kayıt Oluştur</a><a href="#program-bul" class="btn white">Sana Uygun Programı Bul</a></div>
+    </div></div>
+  </article>
+  <article class="hero-slide">
+    <div class="container"><div class="hero-slide-content">
+      <div class="tag">BURSULULUK SINAVI</div>
+      <h1>Başarıya Giden Yolda <span>Şansını Yakala</span></h1>
+      <p>Bursluluk sınavı başvurunu oluştur, eğitim fırsatlarını değerlendir ve geleceğin için güçlü bir adım at.</p>
+      <div class="buttons"><a href="#bursluluk-formu" class="btn orange">Bursluluk Başvurusu</a><a href="#iletisim" class="btn white">Bilgi Al</a></div>
+    </div></div>
+  </article>
+  <article class="hero-slide">
+    <div class="container"><div class="hero-slide-content">
+      <div class="tag">DENEME KULÜBÜ</div>
+      <h1>Hedefini Ölç, <span>Gelişimini Takip Et</span></h1>
+      <p>Türkiye geneli ve kurum içi denemelerle seviyeni gör, eksiklerini belirle ve sınava daha güçlü hazırlan.</p>
+      <div class="buttons"><a href="#basvurular" class="btn orange">Deneme Başvurusu</a><a href="#sonuc" class="btn white">Sonuç Sorgula</a></div>
+    </div></div>
+  </article>
+  <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Önceki banner">‹</button>
+  <button class="hero-arrow hero-next" id="heroNext" aria-label="Sonraki banner">›</button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<div class="top-actions"><div class="container action-grid">
+<a class="action-card" href="#bursluluk-formu" data-open-scholarship aria-haspopup="dialog"><div class="ico">🏆</div><b>Bursluluk Sınavı</b><span>Başvuru formunu doldur, kaydını oluştur.</span></a>
+<a class="action-card" href="#basvurular"><div class="ico">📝</div><b>Deneme Sınavı</b><span>Türkiye geneli ve kurum içi denemelere başvur.</span></a>
+<a class="action-card" href="#basvurular"><div class="ico">🎓</div><b>Ön Kayıt</b><span>Program ve sınıf bilgilerini bırak, kurum seni arasın.</span></a>
+</div></div>
+
+<section id="programlar" class="bg"><div class="container"><div class="section-head"><small>EĞİTİM PROGRAMLARI</small><h2>Her Sınıfa Uygun Eğitim</h2><p>Akademik gelişim, sınav hazırlığı, yabancı dil ve düzenli deneme takibi tek çatı altında.</p></div><div class="cards">
+<div class="card"><div class="icon">5–7</div><h3>Ortaokul</h3><p>5, 6 ve 7. sınıflar için okul destek, konu takibi ve akademik temel güçlendirme.</p></div>
+<div class="card"><div class="icon">LGS</div><h3>8. Sınıf LGS</h3><p>Yoğun LGS hazırlık, deneme analizi, eksik kazanım takibi ve rehberlik.</p></div>
+<div class="card"><div class="icon">TYT</div><h3>9–12. Sınıflar</h3><p>TYT ve AYT odaklı ders programı, soru çözümü, deneme ve performans takibi.</p></div>
+<div class="card"><div class="icon">YDT</div><h3>YDT & İngilizce</h3><p>Dil sınıfları, sınav İngilizcesi ve genel İngilizce programları.</p></div>
+</div></div></section>
+
+<section id="program-bul"><div class="container"><div class="finder"><h2 style="margin-top:0">Sana Uygun Programı Bul</h2><p style="color:#deddeb">Sınıfını seç, sana uygun programı hemen gösterelim.</p><div class="finder-options" id="finderOptions">
+<button data-title="Ortaokul Akademik Destek" data-text="5, 6 ve 7. sınıflar için konu takibi, okul desteği ve akademik gelişim programı.">5–7. Sınıf</button>
+<button data-title="LGS Hazırlık" data-text="8. sınıflar için LGS odaklı ders, deneme, analiz ve rehberlik sistemi.">8. Sınıf</button>
+<button data-title="TYT / AYT Hazırlık" data-text="9, 10, 11 ve 12. sınıflar için üniversite sınavına hazırlık ve okul destek programı.">9–12. Sınıf</button>
+<button data-title="YDT & İngilizce" data-text="YDT hedefi olan öğrenciler ve İngilizcesini geliştirmek isteyenler için dil programları.">YDT / İngilizce</button>
+</div><div class="finder-result" id="finderResult"><h3 id="finderTitle"></h3><p id="finderText"></p><a id="finderWa" class="btn green" target="_blank">WhatsApp'tan Bilgi Al</a></div></div></div></section>
+
+<section id="basvurular" class="dark"><div class="container"><div class="section-head"><small>BAŞVURU MERKEZİ</small><h2>Tek Formda Hızlı Başvuru</h2><p>Başvurular yönetim paneline düşecek ve Yeni Başvuru → Arandı → Görüşüldü → Kayıt Oldu / Kayıt Olmadı şeklinde takip edilecek.</p></div><div class="forms">
+<div class="form-card"><h3>🎓 Ön Kayıt</h3><p>Program hakkında bilgi almak ve kurum tarafından aranmak için.</p><form  class="form-grid app-form" data-type="Ön Kayıt" inert><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><input name="telefon" type="tel" inputmode="numeric" required placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Genel Bilgi</option><option>LGS</option><option>TYT / AYT</option><option>YDT</option><option>İngilizce</option><option>Deneme Kulübü</option></select><textarea name="not" placeholder="Notunuz (isteğe bağlı)"></textarea><button class="btn orange form-logo-btn" type="submit"><span class="demo-brand">AÇILIM</span><span>Ön Kayıt Oluştur</span></button><div class="form-message"></div></form></div>
+<div class="form-card"><h3>🏆 Bursluluk Başvurusu</h3><p>Bursluluk sınavı için öğrenci ve veli bilgilerini kaydedin.</p><div id="bursluluk-formu"><p>Sınav tarihi ve başvuru formu kurum tarafından belirlenecek.</p></div></div>
+<div class="form-card"><h3>📝 Deneme Sınavı</h3><p>Türkiye geneli veya kurum içi deneme sınavlarına katılmak için.</p><form  class="form-grid app-form" data-type="Deneme Sınavı" inert><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><input name="telefon" type="tel" inputmode="numeric" required placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><select name="program"><option>Türkiye Geneli Deneme</option><option>Deneme Kulübü 70</option><option>Deneme Kulübü 120</option></select><textarea name="not" placeholder="Notunuz"></textarea><button class="btn orange form-logo-btn" type="submit"><span class="demo-brand">AÇILIM</span><span>Deneme Başvurusu Yap</span></button><div class="form-message"></div></form></div>
+</div></div></section>
+
+<section id="sonuc" class="bg"><div class="container"><div class="section-head"><small>ÖĞRENCİ İŞLEMLERİ</small><h2>Sonuç Sorgulama ve Seviye Tespit</h2></div><div class="two">
+<div class="panel"><h3>📊 Deneme Sonucu Sorgula</h3><p>Takip numarası, öğrenci numarası veya sonuç kodunuz ile başvuruda kullanılan veli telefonunu girin.</p><div class="form-grid"><select id="resultType"><option value="all">Hepsi</option></select><input id="resultCode" placeholder="Takip No / Öğrenci No / Sonuç Kodu"><input id="resultPhone" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><button class="btn navy" id="resultBtn">Sonucu Sorgula</button></div><div id="resultBox" class="result-box"></div></div>
+<div class="panel"><h3>🎯 Ücretsiz Seviye Tespit Talebi</h3><p>Seviyenizi değerlendirelim, size uygun programı birlikte belirleyelim.</p><form  class="form-grid app-form" data-type="Seviye Tespit" inert><input name="ad" required placeholder="Öğrenci Ad Soyad"><input name="veliAd" required placeholder="Veli Ad Soyad"><input name="ogrenciTelefon" type="tel" inputmode="numeric" placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><input name="telefon" type="tel" inputmode="numeric" required placeholder="05xx xxx xx xx" maxlength="14" data-phone-mask><select name="sinif" required><option value="">Sınıf Seçin</option><option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option>8. Sınıf</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Mezun</option></select><textarea name="not" placeholder="Hangi derslerde destek istiyorsunuz?"></textarea><button class="btn orange" type="submit">Talep Oluştur</button><div class="form-message"></div></form></div>
+</div></div></section>
+
+<section id="duyurular"><div class="container"><div class="section-head">
+<div><small>DUYURULAR</small><h2>Güncel Duyuru ve Kampanyalar</h2></div>
+
+</div><div class="announcement-list"><div class="announcement"><b>Duyurular</b><span>Kurum bilgileri eklendikten sonra güncellenecek.</span></div></div></div></section>
+
+<section class="bg"><div class="container"><div class="section-head"><small>KADROMUZ</small><h2>Öğretmen Kadrosu</h2><p>Öğretmen bilgileri yönetim panelinden eklenebilecek. Şimdilik bölüm yayına hazır durumda.</p></div><div class="teacher-grid" id="teacherGrid">
+<div class="teacher"><div class="avatar">AK</div><h3>Branş Öğretmenlerimiz</h3><p>Kadromuzdaki öğretmenler, branş ve deneyim bilgileri yönetim panelinden yayınlanacaktır.</p></div>
+<div class="teacher"><div class="avatar">LGS</div><h3>LGS Ekibi</h3><p>8. sınıf öğrencileri için ders, deneme ve rehberlik sürecini birlikte yürütür.</p></div>
+<div class="teacher"><div class="avatar">YKS</div><h3>YKS Ekibi</h3><p>TYT, AYT ve YDT hedeflerine göre öğrenci gelişimini takip eder.</p></div>
+</div></div></section>
+
+<section id="basarilar"><div class="container"><div class="section-head"><small>BAŞARILARIMIZ</small><h2>Öğrenci Başarıları</h2></div><div class="success-grid" id="successGrid">
+<div class="success"><strong>Takip</strong><h3>Düzenli Gelişim</h3><p>Deneme sonuçları ve akademik gelişim düzenli takip edilir.</p></div>
+<div class="success"><strong>Hedef</strong><h3>Kişiye Özel Plan</h3><p>Öğrencinin ihtiyacına göre hedef ve çalışma planı oluşturulur.</p></div>
+<div class="success"><strong>Analiz</strong><h3>Eksik Kazanım</h3><p>Denemeler üzerinden eksik kazanımlar belirlenir ve çalışma yönlendirilir.</p></div>
+</div></div></section>
+
+<!-- Veli ve Öğrenci Yorumları ana sayfada geçici olarak pasif -->
+
+<section id="iletisim" class="contact"><div class="container"><div class="section-head"><small>İLETİŞİM</small><h2>Açılım Kurs Biga</h2><p>Biga / Çanakkale · İletişim bilgileri eklenecek.</p></div></div></section>
+
+<footer>
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="demo-brand">AÇILIM</span>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kurumsal</h4>
+      <a href="#programlar">Programlarımız</a>
+      <a href="#basarilar">Başarılarımız</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#basvurular">Ön Kayıt</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Öğrenci İşlemleri</h4>
+      <a href="#basvurular">Bursluluk Başvurusu</a>
+      <a href="#basvurular">Deneme Sınavı Başvurusu</a>
+      <a href="#sonuc">Sonuç Sorgulama</a>
+      <a href="#program-bul">Programını Bul</a>
+    </div>
+
+    <div class="footer-contact"><h4>Bize Ulaşın</h4><p>İletişim bilgileri eklenecek.</p></div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Açılım Kurs Biga. Tüm hakları saklıdır.</span>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="#demo-notice">⚡ Online İşlemler</a><a href="#demo-notice">🖼️ Galeri</a><a href="#demo-notice">🎓 Öğrenci Girişi</a>
+      <a href="#demo-notice">👨‍👩‍👧 Veli Girişi</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#demo-notice" class="footer-admin">🔐 Yönetim Paneli</a>
+    </div>
+  </div>
+</div>
+<div style="text-align:center;padding:12px"><a href="#demo-notice" style="color:inherit;text-decoration:underline">KVKK / Kişisel Veriler</a></div></footer>
+<a class="new-app-float" href="#basvurular" aria-label="Ön kayıt oluştur">
+  <div class="ico">✦</div>
+  <div><b>Henüz başvurunuz yok mu?</b><span>Ön Kayıt Oluştur →</span></div>
+</a>
+<div class="mobile"><a href="#demo-notice">⚡ İşlemler</a><a href="#demo-notice">WhatsApp</a><a href="#basvurular">Ön Kayıt</a></div><button class="to-top" id="toTop" aria-label="Yukarı çık">↑</button>
+
+<script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));const slides=[...document.querySelectorAll('.hero-slide')];let i=0;function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',i===j))}document.getElementById('heroPrev').onclick=()=>show(i-1);document.getElementById('heroNext').onclick=()=>show(i+1);document.getElementById('mobileMenuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('#finderOptions button').forEach(b=>b.onclick=()=>{document.getElementById('finderTitle').textContent=b.dataset.title;document.getElementById('finderText').textContent=b.dataset.text;document.getElementById('finderResult').style.display='block';document.getElementById('finderWa').style.display='none'});document.getElementById('resultBtn').disabled=true;</script></body></html>
