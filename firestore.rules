@@ -26,6 +26,26 @@ service cloud.firestore {
         && d.kvkkOkundu == true && d.test == false
         && d.createdAt == request.time;
     }
+    function validGeneralApplication() {
+      let d = request.resource.data;
+      let c = get(/databases/$(database)/documents/publicContent/applicationSettings).data;
+      return d.keys().hasAll(['type','ad','veliAd','telefon','ikinciTelefon','sinif','program','not','kvkkOkundu','test','createdAt'])
+        && d.keys().hasOnly(['type','ad','veliAd','telefon','ikinciTelefon','sinif','program','not','kvkkOkundu','test','createdAt'])
+        && c.privacy is string && c.privacy.size() >= 50
+        && ((d.type == 'Ön Kayıt' && c.pre == true && d.program in ['Genel Bilgi','LGS','TYT / AYT','YDT','İngilizce','Deneme Kulübü'])
+          || (d.type == 'Deneme Sınavı' && c.exam == true && d.program in ['Türkiye Geneli Deneme','Deneme Kulübü 70','Deneme Kulübü 120'])
+          || (d.type == 'Seviye Tespit' && c.level == true && d.program == ''))
+        && d.ad is string && d.ad.size() > 0 && d.ad.size() <= 100
+        && d.veliAd is string && d.veliAd.size() > 0 && d.veliAd.size() <= 100
+        && d.telefon is string && d.telefon.matches('05[0-9]{9}')
+        && d.ikinciTelefon is string && (d.ikinciTelefon == '' || d.ikinciTelefon.matches('05[0-9]{9}'))
+        && d.sinif in ['5. Sınıf','6. Sınıf','7. Sınıf','8. Sınıf','9. Sınıf','10. Sınıf','11. Sınıf','12. Sınıf','Mezun']
+        && d.not is string && d.not.size() <= 500
+        && d.kvkkOkundu == true && d.test == false && d.createdAt == request.time;
+    }
+    match /publicContent/applicationSettings {
+      allow get: if true;
+    }
     match /publicContent/home {
       allow get: if true;
     }
@@ -33,7 +53,7 @@ service cloud.firestore {
       allow get: if true;
     }
     match /applications/{id} {
-      allow create: if validApplication();
+      allow create: if (request.resource.data.type == 'Bursluluk Sınavı' && validApplication()) || (request.resource.data.type in ['Ön Kayıt','Deneme Sınavı','Seviye Tespit'] && validGeneralApplication());
     }
     match /{document=**} {
       allow read, write: if isAdmin();
