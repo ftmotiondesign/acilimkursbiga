@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "dZXhemy7pVdtPMO8nE8UXfPzs5O2";
+    }
+    function config() {
+      return get(/databases/$(database)/documents/publicContent/scholarship).data;
+    }
+    function validApplication() {
+      let d = request.resource.data;
+      let c = config();
+      return c.enabled == true
+        && d.keys().hasAll(['type','ad','veliAd','telefon','ikinciTelefon','okul','sinif','sinavTarihi','sinavSaati','kvkkOkundu','test','createdAt'])
+        && d.keys().hasOnly(['type','ad','veliAd','telefon','ikinciTelefon','okul','sinif','sinavTarihi','sinavSaati','kvkkOkundu','test','createdAt'])
+        && d.type == 'Bursluluk Sınavı'
+        && d.ad is string && d.ad.size() > 0 && d.ad.size() <= 100
+        && d.veliAd is string && d.veliAd.size() > 0 && d.veliAd.size() <= 100
+        && d.okul is string && d.okul.size() > 0 && d.okul.size() <= 150
+        && d.telefon is string && d.telefon.matches('05[0-9]{9}')
+        && d.ikinciTelefon is string && d.ikinciTelefon.matches('05[0-9]{9}')
+        && d.sinif in ['4. Sınıf','5. Sınıf','6. Sınıf','7. Sınıf','9. Sınıf','10. Sınıf','11. Sınıf']
+        && d.sinavTarihi in c.dates && d.sinavSaati in c.times
+        && d.kvkkOkundu == true && d.test == false
+        && d.createdAt == request.time;
+    }
+    match /publicContent/home {
+      allow get: if true;
+    }
+    match /publicContent/scholarship {
+      allow get: if true;
+    }
+    match /applications/{id} {
+      allow create: if validApplication();
+    }
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
