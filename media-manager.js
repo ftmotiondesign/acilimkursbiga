@@ -1,6 +1,6 @@
 import {auth,db,isAdmin} from './firebase-core.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {doc,getDoc,updateDoc,setDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {doc,getDoc,updateDoc,setDoc,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const ref=doc(db,'publicContent','home');
 const safeUrl=v=>{try{const u=new URL(v,location.href);return u.protocol==='https:'&&(!u.username&&!u.password)?u.href:''}catch{return ''}};
 const imageOk=v=>typeof v==='string'&&(v.startsWith('data:image/jpeg;base64,')&&v.length<180000||!!v&&!v.startsWith('data:')&&!!safeUrl(v));
@@ -22,3 +22,22 @@ document.getElementById('addGallery').onclick=()=>{if(!ready||busy)return;if(gal
 async function save(){if(!ready||busy||!isAdmin(auth.currentUser))return;try{if(banners.some(b=>!b.title.trim()||b.image&&!imageOk(b.image))||gallery.some(g=>!imageOk(g.image)))throw Error('Başlıkları ve görsel adreslerini kontrol edin.');const payload={banners,gallery};if(new TextEncoder().encode(JSON.stringify(payload)).length>800000)throw Error('Toplam görsel boyutu yüksek. Bazı görselleri küçültün veya bağlantı kullanın.');busy=true;const snap=await getDoc(ref);if(snap.exists())await updateDoc(ref,payload);else await setDoc(ref,payload);say('Banner ve galeri kaydedildi.')}catch(e){say('Kaydedilemedi: '+e.message)}finally{busy=false}}
 document.querySelectorAll('[data-media-save]').forEach(b=>b.onclick=save);
 onAuthStateChanged(auth,async user=>{ready=false;if(!isAdmin(user)){bc.replaceChildren();gc.replaceChildren();return}try{const d=await read();banners=effectiveBanners(d);gallery=Array.isArray(d.gallery)?d.gallery.map(g=>({...g})):[];ready=true;draw();say('Hazır. Değişiklikten sonra Kaydet butonuna basın.')}catch(e){say('İçerik yüklenemedi: '+e.message)}})}
+
+const galleryDialog=document.getElementById('acGallery');
+if(galleryDialog){
+ const body=galleryDialog.querySelector('.ac-dialog-body'),toolbar=el('div'),editBox=el('div'),status=el('p'),toggle=el('button','Galeriyi düzenle'),add=el('button','+ Fotoğraf ekle'),save=el('button','Kaydet'),cancel=el('button','Vazgeç');
+ toolbar.className='ac-gallery-tools';editBox.className='ac-gallery-editor';status.setAttribute('role','status');toolbar.hidden=true;editBox.hidden=true;
+ for(const b of [toggle,add,save,cancel])b.type='button';
+ toolbar.append(toggle);body.prepend(toolbar);body.append(editBox);
+ let draft=[],base='',busy=false,editing=false;
+ const grid=document.getElementById('galleryGrid');
+ const permitted=()=>isAdmin(auth.currentUser);
+ function stop(){editing=false;draft=[];editBox.hidden=true;editBox.replaceChildren();grid.hidden=false;toggle.hidden=false}
+ function draw(){editBox.replaceChildren();const cards=el('div');cards.className='ac-gallery-cards';draft.forEach((r,i)=>{const c=el('article'),img=el('img'),title=el('input'),file=el('input'),url=el('input'),del=el('button','Sil');c.className='ac-gallery-card';if(imageOk(r.image))img.src=src(r.image);else img.hidden=true;img.alt='Fotoğraf önizleme';title.placeholder='Fotoğraf başlığı';title.maxLength=150;title.value=r.title||'';title.oninput=()=>r.title=title.value;url.placeholder='Görsel adresi (isteğe bağlı)';url.maxLength=500;url.value=r.image?.startsWith('data:')?'':r.image||'';url.oninput=()=>{r.image=url.value};file.type='file';file.accept='image/jpeg,image/png,image/webp';file.onchange=async()=>{if(busy||!permitted())return;busy=true;save.disabled=true;try{const v=await compress(file.files[0]);if(editing&&permitted()){r.image=v;draw();status.textContent='Görsel hazır. Kaydet butonuna basın.'}}catch(e){status.textContent=e.message}finally{busy=false;save.disabled=false}};del.type='button';del.onclick=()=>{if(!busy&&permitted()&&confirm('Fotoğrafı galeriden kaldırmak istiyor musunuz?')){draft.splice(i,1);draw()}};c.append(img,title,file,url,del);cards.append(c)});const actions=el('div');actions.className='ac-gallery-tools';actions.append(add,save,cancel);editBox.append(cards,actions,status)}
+ toggle.onclick=async()=>{if(!permitted()||busy)return;busy=true;toggle.disabled=true;try{const d=await read();if(!permitted()||!galleryDialog.open)return;draft=Array.isArray(d.gallery)?d.gallery.map(x=>({...x})):[];base=JSON.stringify(draft);editing=true;grid.hidden=true;toggle.hidden=true;editBox.hidden=false;draw();status.textContent='Fotoğrafları düzenleyip kaydedin.'}catch(e){alert('Galeri yüklenemedi: '+(e.code||e.message))}finally{busy=false;toggle.disabled=false}};
+ add.onclick=()=>{if(!editing||busy||!permitted())return;if(draft.length>=12){status.textContent='En fazla 12 fotoğraf eklenebilir.';return}draft.push({title:'',image:''});draw()};
+ cancel.onclick=()=>{if(!busy)stop()};
+ save.onclick=async()=>{if(!editing||busy||!permitted())return;if(draft.some(r=>!imageOk(r.image))){status.textContent='Her fotoğraf için geçerli görsel seçin.';return}busy=true;save.disabled=true;try{const rows=draft.map(r=>({title:String(r.title||'').slice(0,150),image:r.image}));await runTransaction(db,async tx=>{const snap=await tx.get(ref),d=snap.data()||{};if(JSON.stringify(Array.isArray(d.gallery)?d.gallery:[])!==base)throw Error('Galeri başka bir oturumda değişti. Vazgeçip yeniden açın.');if(new TextEncoder().encode(JSON.stringify({...d,gallery:rows})).length>800000)throw Error('Toplam görsel boyutu yüksek. Daha küçük fotoğraflar kullanın.');tx.set(ref,{gallery:rows},{merge:true})});if(permitted()){renderGallery({gallery:rows});stop()}}catch(e){status.textContent='Kaydedilemedi: '+e.message}finally{busy=false;save.disabled=false}};
+ onAuthStateChanged(auth,user=>{toolbar.hidden=!isAdmin(user);if(!isAdmin(user))stop()});
+ galleryDialog.addEventListener('close',()=>{if(!busy)stop()});
+}
