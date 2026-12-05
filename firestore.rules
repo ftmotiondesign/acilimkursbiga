@@ -20,7 +20,7 @@ service cloud.firestore {
         && d.okul is string && d.okul.size() > 0 && d.okul.size() <= 150
         && d.telefon is string && d.telefon.matches('05[0-9]{9}')
         && d.ikinciTelefon is string && d.ikinciTelefon.matches('05[0-9]{9}')
-        && d.sinif in ['4. Sınıf','5. Sınıf','6. Sınıf','7. Sınıf','9. Sınıf','10. Sınıf','11. Sınıf']
+        && d.sinif in ['5. Sınıf','6. Sınıf','7. Sınıf']
         && d.sinavTarihi in c.dates && d.sinavSaati in c.times
         && d.kvkkOkundu == true && d.test == false
         && d.createdAt == request.time;
